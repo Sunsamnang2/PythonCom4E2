@@ -161,75 +161,132 @@
 #     else:
 #         print(i)
 #Loop control statements(Break, Continue, Pass)
-for i in range(10):
-    if i == 5:
-        break  # Exit the loop when i is 5
-    if i == 3:
-        continue  # Skip the rest of the loop when i is 3
-    if i == 7:
-        pass  # Do nothing for i == 7
-    print(f"number: {i}")
+# for i in range(10):
+#     if i == 5:
+#         break  # Exit the loop when i is 5
+#     if i == 3:
+#         continue  # Skip the rest of the loop when i is 3
+#     if i == 7:
+#         pass  # Do nothing for i == 7
+#     print(f"number: {i}")
 
-#Functions & Mudules
-#Defining & calling a function
-def greet(name):  
-    return f"Hello, {name}!"
-print(greet("Alice"))
+# #Functions & Mudules
+# #Defining & calling a function
+# def greet(name):  
+#     return f"Hello, {name}!"
+# print(greet("Alice"))
 
-#other style
-def greet():
-    print("Hello, Welcome to Python!")
-greet()
+# #other style
+# def greet():
+#     print("Hello, Welcome to Python!")
+# greet()
 
-#Function Parameters(positional)
-def add(a, b):
-    return a + b
-print(add(5, 3))  # Output: 8
+# #Function Parameters(positional)
+# def add(a, b):
+#     return a + b
+# print(add(5, 3))  # Output: 8
 
-#Default Parameters
-def greet(name="Guest"):
-    return f"Hello, {name}!"
-print(greet())  # Output: Hello, Guest!
-print(greet("Alice"))  # if you want add name
+# #Default Parameters
+# def greet(name="Guest"):
+#     return f"Hello, {name}!"
+# print(greet())  # Output: Hello, Guest!
+# print(greet("Alice"))  # if you want add name
 
-#Keyword Parameters
-def introduce(name, age):
-    return f"Hello, {name}! You are {age} years old."
-print(introduce(age=20, name="Samnang"))  # Output: Hello, Samnang! You are 20 years old.
+# #Keyword Parameters
+# def introduce(name, age):
+#     return f"Hello, {name}! You are {age} years old."
+# print(introduce(age=20, name="Samnang"))  # Output: Hello, Samnang! You are 20 years old.
 
-#*args
-def sum_numbers(*args):
-    return sum(args)
-print(sum_numbers(1, 2, 3, 4, 5))  # Output: 15
+# #*args
+# def sum_numbers(*args):
+#     return sum(args)
+# print(sum_numbers(1, 2, 3, 4, 5))  # Output: 15
 
-#**kwargs
-def info(**kwargs):
-    for key, value in kwargs.items():
-        print(f"{key}: {value}")
-info(name="Alice", age=30, city="New York")
+# #**kwargs
+# def info(**kwargs):
+#     for key, value in kwargs.items():
+#         print(f"{key}: {value}")
+# info(name="Alice", age=30, city="New York")
 
-#Lambda Functions
-square = lambda x: x ** 2
-print(square(5))  # Output: 25
+# #Lambda Functions
+# square = lambda x: x ** 2
+# print(square(5))  # Output: 25
 
-#importing Modules(built-in module)
-import math
+# #importing Modules(built-in module)
+# import math
 
-print(math.sqrt(16))  # Output: 4.0
+# print(math.sqrt(16))  # Output: 4.0
 
-#Data Structures in Python
-#Lists(Dynamic Array)
-fruits = ["apple", "banana", "cherry"]
-print(fruits)  # Output: ['apple', 'banana', 'cherry']  
+# #Data Structures in Python
+# #Lists(Dynamic Array)
+# fruits = ["apple", "banana", "cherry"]
+# print(fruits)  # Output: ['apple', 'banana', 'cherry']  
 
-#Use Append method to add an element to the list
-fruits = ["apple", "banana", "cherry"]
+# #Use Append method to add an element to the list
+# fruits = ["apple", "banana", "cherry"]
 
-fruits.append("orange")
-print(fruits)  # Output: ['apple', 'banana', 'cherry', 'orange']
+# fruits.append("orange")
+# print(fruits)  # Output: ['apple', 'banana', 'cherry', 'orange']
 
-fruits [0] = "blueberry"  # Change the first element
-print(fruits)  # Output: ['blueberry', 'banana', 'cherry', 'orange']
+# fruits [0] = "blueberry"  # Change the first element
+# print(fruits)  # Output: ['blueberry', 'banana', 'cherry', 'orange']
 
-fruits [1] = "kiwi"  # Change the second element
-print(fruits)  # Output: ['blueberry', 'kiwi', 'cherry', 'orange']
+# fruits [1] = "kiwi"  # Change the second element
+# print(fruits)  # Output: ['blueberry', 'kiwi', 'cherry', 'orange']
+
+# #Tuples(Immutable)
+# colors = ("red", "green", "blue")
+# print(colors[0])  # Output: red
+# print(colors[1])  # Output: green
+# print(colors[2])  # Output: blue
+
+#Sets(unique collection)
+# numbers = {1, 2, 3, 3, 4, 5}
+# numbers.add(6)  # Add an element to the set
+# print(numbers)
+
+##Dictionaries(key-value pairs)
+# student = {"name": "Samnang", "age": 20, "city": "Phnom Penh"}
+# student["age"] = 21  # Update the age
+# student["University"] = "Norton University"  # Add a new key-value pair
+# print(student)
+
+#String Manipulation
+#String Formatting(f-string)
+# name = "Samnang"
+# age = 20
+# print(f"Hello, my name is {name} and I am {age} years old.")
+
+# #(.format())
+# name = "Vicheka"
+# age = 21
+# print("Hello, my name is {} and I am {} years old.".format(name, age))
+
+#String Methods(upper(), lower(), replace(), split())
+# text = "Hello Python"
+# print(text.upper())
+# print(text.lower())
+# print(text.replace("Python", "Learner"))
+# print(text.split(" "))
+
+#Regular Expression(re module)
+import re
+
+text = "phone: 0174366725, email: example@gmail.com"
+phone = re.search(r"\d{10}", text)
+email = re.search(r"[a-z]+@[a-z]+\.[a-z]+", text)
+
+print(phone.group())
+print(email.group())
+
+#File Handling
+#Reading & Writing Files(.write())
+with open("example.txt", "w", encoding="utf-8") as file:
+    file.write("Hello, World.")
+
+#(.read())
+with open("example.txt", "r", encoding="utf-8") as file:
+    content = file.read()
+print(content)
+
+   
